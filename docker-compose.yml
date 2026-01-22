@@ -1,0 +1,16 @@
+services:
+  category-api:
+    build: .
+    container_name: category-api
+    ports:
+      - "8080:8080"
+    restart: unless-stopped
+    environment:
+      - TZ=Asia/Jakarta
+    networks:
+      - category-network
+
+networks:
+  category-network:
+    driver: bridge
+    name: category-network
